@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotaFiscalServicoEletronica xmlns="http://www.prefeitura-exemplo.gov.br/nfse">
+  <NumeroNota>0002</NumeroNota>
+  <DataEmissao>2026-11-06</DataEmissao>
+  <Situacao>Normal</Situacao>
+  <ValorTotalServicos>850.00</ValorTotalServicos>
+  <Prestador><CNPJ>11222333000181</CNPJ><Nome>Tecnova Serviços Digitais Ltda</Nome></Prestador>
+  <Tomador><CNPJ>01234567000195</CNPJ><Nome>Clínica Vida Plena</Nome></Tomador>
+</NotaFiscalServicoEletronica>

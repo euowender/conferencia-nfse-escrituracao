@@ -1,0 +1,40 @@
+CONFERÊNCIA NFS-e × ESCRITURAÇÃO DE RECEITAS
+Competência: 11/2026 (inferida do mês de emissão mais frequente)
+Prestador da escrituração: Tecnova Servicos Digitais Ltda
+
+Notas lidas dos XML: 30 (1 cancelada(s), 0 inválida(s)/incompleta(s))
+Lançamentos na escrituração: 29
+Divergências encontradas: 10
+
+Divergências por tipo:
+  - Cliente divergente: 1
+  - Lançamento sem nota correspondente: 1
+  - Nota cancelada lançada: 1
+  - Nota emitida não lançada: 3
+  - Nota lançada mais de uma vez: 1
+  - Valor divergente: 3
+
+TOTAIS (etapa extra)
+  Total emitido (notas válidas na competência, sem as canceladas): R$ 143.370,00
+  Total escriturado (soma de todos os lançamentos): R$ 129.350,00
+  Diferença (escriturado − emitido): R$ -14.020,00
+
+Explicação da diferença, linha a linha:
+  + R$     2.750,00  Lançamentos sem nota correspondente
+  + R$     2.200,00  Lançamentos duplicados (excedentes)
+  + R$     2.890,00  Notas canceladas lançadas
+  − R$    11.790,00  Diferenças de valor nos lançamentos casados
+  − R$    10.070,00  Notas válidas não lançadas
+  = R$   -14.020,00  Diferença total (escriturado − emitido)
+
+Observações:
+  - 8 de 8 documentos distintos não passam na validação dos dígitos verificadores de CPF/CNPJ: a base parece usar documentos fictícios. Por isso, documento inválido não foi apontado nota a nota; a divergência de documento entre nota e lançamento continua sendo apontada normalmente.
+
+Notas de método:
+  - O XML é o documento oficial; a escrituração foi conferida contra ele.
+  - Diferença só de formatação (máscara de CNPJ, acento/caixa no nome,
+    formato de data, zeros à esquerda, 1.234,56 × 1234.56) não é divergência.
+  - Nota cancelada e não lançada está correta e não gera divergência.
+  - Valores comparados em centavos inteiros, sem erro de arredondamento de float.
+  - Documento de cliente sai mascarado nas saídas (só 2 dígitos de cada
+    ponta); a comparação interna usa o documento completo.

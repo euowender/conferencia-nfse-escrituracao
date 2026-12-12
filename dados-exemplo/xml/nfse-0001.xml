@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompNfse xmlns="http://www.abrasf.org.br/nfse.xsd">
+  <Nfse><InfNfse>
+    <Numero>1</Numero>
+    <DataEmissao>2026-11-05T10:30:00</DataEmissao>
+    <Servico><Valores><ValorServicos>1234.56</ValorServicos><ValorIss>0.00</ValorIss></Valores>
+    <Discriminacao>Serviços de automação e suporte</Discriminacao></Servico>
+    <PrestadorServico>
+      <IdentificacaoPrestador><Cnpj>11222333000181</Cnpj></IdentificacaoPrestador>
+      <RazaoSocial>Tecnova Serviços Digitais Ltda</RazaoSocial>
+    </PrestadorServico>
+    <TomadorServico>
+      <IdentificacaoTomador><CpfCnpj><Cnpj>22333444000181</Cnpj></CpfCnpj></IdentificacaoTomador>
+      <RazaoSocial>Padaria Pão Dourado Ltda.</RazaoSocial>
+    </TomadorServico>
+  </InfNfse></Nfse>
+  
+</CompNfse>

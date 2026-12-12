@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+dados/
+textos-formulario.md
+roteiro-apresentacao.md
+conversa-time.md
+modelo-relatorio-exemplo.html

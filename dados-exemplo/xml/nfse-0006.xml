@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompNfse xmlns="http://www.abrasf.org.br/nfse.xsd">
+  <Nfse><InfNfse>
+    <Numero>6</Numero>
+    <DataEmissao>2026-11-12</DataEmissao>
+    <Servico><Valores><ValorServicos>700.00</ValorServicos><ValorIss>0.00</ValorIss></Valores>
+    <Discriminacao>Serviços de automação e suporte</Discriminacao></Servico>
+    <PrestadorServico>
+      <IdentificacaoPrestador><Cnpj>11222333000181</Cnpj></IdentificacaoPrestador>
+      <RazaoSocial>Tecnova Serviços Digitais Ltda</RazaoSocial>
+    </PrestadorServico>
+    <TomadorServico>
+      <IdentificacaoTomador><CpfCnpj><Cnpj>77888999000181</Cnpj></CpfCnpj></IdentificacaoTomador>
+      <RazaoSocial>Barbearia Corte Fino</RazaoSocial>
+    </TomadorServico>
+  </InfNfse></Nfse>
+  <NfseCancelamento><Confirmacao><Numero>6</Numero>
+      <DataHora>2026-11-12T15:40:00</DataHora><Motivo>Erro de digitação</Motivo>
+      </Confirmacao></NfseCancelamento>
+</CompNfse>

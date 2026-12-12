@@ -1,0 +1,13 @@
+﻿numero_nota;tipo;detalhe;valor_nota;valor_lancamento
+2;Data do lançamento diferente da emissão;Nota emitida em 06/11/2026, lançada com data 07/11/2026 (mesma competência).;850,00;850,00
+3;Nota emitida não lançada;A nota 3, de 07/11/2026 para Transportes Rota Sul Ltda, não aparece na escrituração. Receita omitida.;3.200,00;
+4;Valor divergente;Nota de R$ 2.000,00 lançada como R$ 1.900,00 (diferença de R$ -100,00). O XML é o documento oficial.;2.000,00;1.900,00
+5;Nota lançada mais de uma vez;A nota 5 foi lançada 2 vezes (linhas 5, 6). Este lançamento (linha 6) é duplicidade.;1.500,00;1.500,00
+6;Nota cancelada lançada;A nota 6 consta como CANCELADA no XML (nfse-0006.xml), mas foi lançada na linha 7 da escrituração. Nota cancelada não é receita.;700,00;700,00
+8;Cliente divergente;"Dados do cliente diferentes entre nota e lançamento: documento da nota 99••••••••••65 × documento lançado 10••••••••••44; cliente da nota ""Construtora Alicerce"" × cliente lançado ""Construtora Alicerce Filial Sul"".";1.100,00;1.100,00
+9;Data do lançamento fora da competência;Nota emitida em 20/11/2026 (competência 11/2026), mas lançada com data 02/12/2026. Receita de 11/2026 lançada em outro mês distorce a apuração dos dois meses.;2.750,00;2.750,00
+10;Nota fora da competência lançada;A nota 10 foi emitida em 28/10/2026, fora da competência 11/2026, mas foi lançada nesta escrituração (linha 10).;1.800,00;1.800,00
+11;Nota de outro prestador;O prestador da nota 11 é Outra Empresa de TI Ltda (44••••••••••81), diferente do prestador da escrituração (Tecnova Serviços Digitais Ltda).;600,00;600,00
+12;Diferença de arredondamento (1 centavo);Nota de R$ 999,99 lançada como R$ 1.000,00: diferença de exatamente 1 centavo, típica de arredondamento. Conferir a regra usada.;999,99;1.000,00
+13;Documento do cliente inválido;O CPF/CNPJ do tomador na nota 13 (20••••••••••21) não passa na validação dos dígitos verificadores.;430,00;
+99;Lançamento sem nota correspondente;Linha 14: nota 99 lançada para Comércio Sem Nota Ltda em 27/11/2026, mas não há XML com esse número.;;1.230,00

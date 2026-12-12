@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotaFiscalServicoEletronica xmlns="http://www.prefeitura-exemplo.gov.br/nfse">
+  <NumeroNota>11</NumeroNota>
+  <DataEmissao>2026-11-18</DataEmissao>
+  <Situacao>Normal</Situacao>
+  <ValorTotalServicos>600.00</ValorTotalServicos>
+  <Prestador><CNPJ>44555666000181</CNPJ><Nome>Outra Empresa de TI Ltda</Nome></Prestador>
+  <Tomador><CNPJ>16171819000151</CNPJ><Nome>Oficina do Zé</Nome></Tomador>
+</NotaFiscalServicoEletronica>

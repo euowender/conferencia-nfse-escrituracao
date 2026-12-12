@@ -1,0 +1,45 @@
+CONFERÊNCIA NFS-e × ESCRITURAÇÃO DE RECEITAS
+Competência: 11/2026 (inferida do mês de emissão mais frequente)
+Prestador da escrituração: Tecnova Serviços Digitais Ltda
+
+Notas lidas dos XML: 13 (2 cancelada(s), 0 inválida(s)/incompleta(s))
+Lançamentos na escrituração: 13
+Divergências encontradas: 12
+
+Divergências por tipo:
+  - Cliente divergente: 1
+  - Data do lançamento diferente da emissão: 1
+  - Data do lançamento fora da competência: 1
+  - Diferença de arredondamento (1 centavo): 1
+  - Documento do cliente inválido: 1
+  - Lançamento sem nota correspondente: 1
+  - Nota cancelada lançada: 1
+  - Nota de outro prestador: 1
+  - Nota emitida não lançada: 1
+  - Nota fora da competência lançada: 1
+  - Nota lançada mais de uma vez: 1
+  - Valor divergente: 1
+
+TOTAIS (etapa extra)
+  Total emitido (notas válidas na competência, sem as canceladas): R$ 14.064,55
+  Total escriturado (soma de todos os lançamentos): R$ 16.594,56
+  Diferença (escriturado − emitido): R$ 2.530,01
+
+Explicação da diferença, linha a linha:
+  + R$     1.230,00  Lançamentos sem nota correspondente
+  + R$     1.500,00  Lançamentos duplicados (excedentes)
+  + R$       700,00  Notas canceladas lançadas
+  + R$     1.800,00  Notas fora da competência lançadas
+  + R$       600,00  Notas de outro prestador lançadas
+  − R$        99,99  Diferenças de valor nos lançamentos casados
+  − R$     3.200,00  Notas válidas não lançadas
+  = R$     2.530,01  Diferença total (escriturado − emitido)
+
+Notas de método:
+  - O XML é o documento oficial; a escrituração foi conferida contra ele.
+  - Diferença só de formatação (máscara de CNPJ, acento/caixa no nome,
+    formato de data, zeros à esquerda, 1.234,56 × 1234.56) não é divergência.
+  - Nota cancelada e não lançada está correta e não gera divergência.
+  - Valores comparados em centavos inteiros, sem erro de arredondamento de float.
+  - Documento de cliente sai mascarado nas saídas (só 2 dígitos de cada
+    ponta); a comparação interna usa o documento completo.

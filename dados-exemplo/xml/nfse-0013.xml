@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompNfse xmlns="http://www.abrasf.org.br/nfse.xsd">
+  <Nfse><InfNfse>
+    <Numero>13</Numero>
+    <DataEmissao>2026-11-25</DataEmissao>
+    <Servico><Valores><ValorServicos>430.00</ValorServicos><ValorIss>0.00</ValorIss></Valores>
+    <Discriminacao>Serviços de automação e suporte</Discriminacao></Servico>
+    <PrestadorServico>
+      <IdentificacaoPrestador><Cnpj>11222333000181</Cnpj></IdentificacaoPrestador>
+      <RazaoSocial>Tecnova Serviços Digitais Ltda</RazaoSocial>
+    </PrestadorServico>
+    <TomadorServico>
+      <IdentificacaoTomador><CpfCnpj><Cnpj>20212223000121</Cnpj></CpfCnpj></IdentificacaoTomador>
+      <RazaoSocial>Lavanderia Água Clara</RazaoSocial>
+    </TomadorServico>
+  </InfNfse></Nfse>
+  
+</CompNfse>

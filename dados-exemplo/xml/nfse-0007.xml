@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotaFiscalServicoEletronica xmlns="http://www.prefeitura-exemplo.gov.br/nfse">
+  <NumeroNota>7</NumeroNota>
+  <DataEmissao>2026-11-13</DataEmissao>
+  <Situacao>Cancelada</Situacao>
+  <ValorTotalServicos>900.00</ValorTotalServicos>
+  <Prestador><CNPJ>11222333000181</CNPJ><Nome>Tecnova Serviços Digitais Ltda</Nome></Prestador>
+  <Tomador><CNPJ>88999000000198</CNPJ><Nome>Petshop Bicho Solto</Nome></Tomador>
+</NotaFiscalServicoEletronica>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotaFiscalServicoEletronica xmlns="http://www.prefeitura-exemplo.gov.br/nfse">
+  <NumeroNota>8</NumeroNota>
+  <DataEmissao>2026-11-16</DataEmissao>
+  <Situacao>Normal</Situacao>
+  <ValorTotalServicos>1100.00</ValorTotalServicos>
+  <Prestador><CNPJ>11222333000181</CNPJ><Nome>Tecnova Serviços Digitais Ltda</Nome></Prestador>
+  <Tomador><CNPJ>99000111000165</CNPJ><Nome>Construtora Alicerce</Nome></Tomador>
+</NotaFiscalServicoEletronica>

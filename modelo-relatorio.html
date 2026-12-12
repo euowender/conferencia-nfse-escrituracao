@@ -1,0 +1,474 @@
+<!--
+  ============================================================================
+  MODELO DO RELATÓRIO DE CONFERÊNCIA — NFS-e (XML) × ESCRITURAÇÃO (CSV)
+  Etapa 2 · Desafio prático PartWork · Assistente de Desenvolvimento Automação e IA
+  ============================================================================
+
+  COMO O BACKEND USA ESTE ARQUIVO
+  -------------------------------
+  Ler este arquivo como texto (UTF-8) e substituir os seis marcadores abaixo
+  pelo conteúdo gerado. Não é preciso nenhuma biblioteca: um str.replace()
+  por marcador resolve. Todo texto vindo dos arquivos de entrada (razão
+  social, descrição do serviço etc.) deve passar por html.escape() antes de
+  entrar no HTML. Valores monetários já chegam formatados em pt-BR
+  (ex.: R$ 1.234,56); use o travessão "—" quando um lado não existe
+  (nota sem lançamento, ou lançamento sem nota).
+
+  MARCADORES (escritos aqui com espaços para não serem substituídos)
+  -------------------------------------------------------------------
+  { { TITULO } }              Título do relatório, texto puro.
+                              Ex.: Conferência de notas fiscais de serviço
+  { { SUBTITULO } }           Linha de contexto, texto puro.
+                              Ex.: Competência novembro/2026 · NFS-e (XML) ×
+                              escrituração contábil (CSV) · gerado em 12/12/2026
+  { { CARTOES_RESUMO } }      Blocos de indicadores (ver modelo de cartão abaixo).
+                              Recomendado: 4 cartões — notas analisadas,
+                              conferidas sem divergência, apontamentos,
+                              valor líquido em divergência.
+  { { LINHAS_DIVERGENCIAS } } Linhas <tr> da tabela (ver modelo de linha abaixo),
+                              já ordenadas: severidade alta primeiro e, dentro
+                              dela, maior diferença absoluta primeiro.
+  { { TOTAIS } }              Bloco da etapa extra (ver modelo de totais abaixo):
+                              total emitido, total escriturado, diferença e a
+                              explicação do que compõe essa diferença.
+  { { RODAPE } }              Texto do rodapé: origem dos arquivos, data/hora da
+                              geração e observação de método.
+
+  MODELO DE CARTÃO (dentro de CARTOES_RESUMO)
+  -------------------------------------------
+    <div class="cartao">
+      <span class="cartao__rotulo">Notas analisadas</span>
+      <span class="cartao__valor">132</span>
+      <span class="cartao__nota">132 lançamentos no CSV</span>
+    </div>
+  Variantes de cor da borda superior: cartao--ok (verde),
+  cartao--atencao (âmbar), cartao--critico (terracota). Sem variante = neutro.
+
+  MODELO DE LINHA (dentro de LINHAS_DIVERGENCIAS)
+  -----------------------------------------------
+  A tabela tem 8 colunas, nesta ordem:
+  severidade | divergência (tipo + detalhe) | nota | envolvido |
+  valor na nota (XML) | valor escriturado (CSV) | diferença
+
+  (são 7 células: a coluna "divergência" junta tipo e detalhe.)
+
+    <tr class="linha-div sev-alta" data-severidade="alta" data-tipo="ausente">
+      <td><span class="selo selo--alta">Alta</span></td>
+      <td class="cel-divergencia">
+        <strong>Nota ausente na escrituração</strong>
+        <span>Não há lançamento correspondente no CSV.</span>
+      </td>
+      <td class="cel-nota"><span class="mono">004812</span><span>18/11/2026</span></td>
+      <td class="cel-envolvido">
+        <span>Alfa Consultoria Ltda.</span>
+        <span class="mono">12.345.678/0001-90</span>
+      </td>
+      <td class="num">R$ 4.800,00</td>
+      <td class="num num--ausente">—</td>
+      <td class="num dif dif--pos">+ R$ 4.800,00</td>
+    </tr>
+
+  Severidades: sev-alta / selo--alta, sev-media / selo--media,
+  sev-baixa / selo--baixa. O atributo data-severidade alimenta o filtro
+  opcional (alta | media | baixa); data-tipo é livre, para uso futuro.
+  Diferença = valor da nota (XML) − valor escriturado (CSV):
+  dif--pos quando positiva, dif--neg quando negativa, dif--zero quando
+  R$ 0,00 ou sem impacto no total. Sem divergência nenhuma, emitir uma
+  única linha: <tr class="linha-vazia"><td colspan="7">Nenhuma divergência
+  encontrada. Todas as notas conferem com a escrituração.</td></tr>
+
+  LINHA DE AGRUPAMENTO (opcional, dentro de LINHAS_DIVERGENCIAS)
+  --------------------------------------------------------------
+  Para agrupar por tipo de divergência, intercalar linhas de grupo:
+    <tr class="linha-grupo"><td colspan="7">Valor divergente · 3 apontamentos</td></tr>
+  O filtro esconde o cabeçalho do grupo quando nenhuma linha dele está visível.
+
+  MODELO DE TOTAIS (dentro de TOTAIS)
+  -----------------------------------
+    <div class="totais">
+      <div class="total-item">
+        <span class="total-item__rotulo">Total emitido (XML)</span>
+        <span class="total-item__valor">R$ 186.442,46</span>
+        <span class="total-item__nota">132 notas fiscais de serviço</span>
+      </div>
+      <div class="total-item">
+        <span class="total-item__rotulo">Total escriturado (CSV)</span>
+        <span class="total-item__valor">R$ 182.870,45</span>
+        <span class="total-item__nota">132 lançamentos contábeis</span>
+      </div>
+      <div class="total-item total-item--diferenca">
+        <span class="total-item__rotulo">Diferença (emitido − escriturado)</span>
+        <span class="total-item__valor">+ R$ 3.572,01</span>
+        <span class="total-item__nota">1,92% do total emitido</span>
+      </div>
+    </div>
+    <p class="totais__explicacao">A diferença líquida é composta por ...</p>
+  Se a diferença for zero, usar total-item--zerado no lugar de
+  total-item--diferenca.
+
+  OBSERVAÇÕES
+  -----------
+  - Página única e autocontida: CSS embutido, fontes do sistema, nenhuma
+    biblioteca externa. O JavaScript do fim é só um filtro opcional de
+    leitura; sem ele, o relatório inteiro continua visível.
+  - Impressão: folha A4 em paisagem, cabeçalho da tabela repetido a cada
+    página e filtro oculto (ver @media print).
+  ============================================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório de conferência de notas fiscais</title>
+<style>
+  :root{
+    --papel:#fffdf7;
+    --fundo:#ece7da;
+    --tinta:#22271f;
+    --tinta-suave:#565e54;
+    --linha:#ddd6c4;
+    --linha-forte:#b9b096;
+    --verde-ledger:#175048;
+    --verde-ledger-claro:#e7efe9;
+    --ok:#1e6b4a;
+    --ok-fundo:#e6f2ea;
+    --alta:#8f2413;
+    --alta-fundo:#fbeae3;
+    --media:#7a4d00;
+    --media-fundo:#fbf0d3;
+    --baixa:#2f4e6b;
+    --baixa-fundo:#e9eff5;
+    --zebra:#faf7ee;
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--fundo);color:var(--tinta);
+    font-family:var(--sans);font-size:15px;line-height:1.5;
+    font-variant-numeric:tabular-nums;
+    padding:28px 16px 48px;
+  }
+  .folha{
+    max-width:1120px;margin:0 auto;background:var(--papel);
+    border:1px solid var(--linha-forte);
+    box-shadow:0 1px 2px rgba(34,39,31,.08),0 12px 32px rgba(34,39,31,.12);
+    padding:44px 48px 36px;
+  }
+
+  /* ---------- cabeçalho do documento ---------- */
+  .cabecalho{border-bottom:4px double var(--verde-ledger);padding-bottom:18px;margin-bottom:26px}
+  .cabecalho__olho{
+    margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--verde-ledger);
+  }
+  h1{font-family:var(--serif);font-size:31px;line-height:1.15;font-weight:700;margin:0 0 8px}
+  .cabecalho__sub{margin:0;color:var(--tinta-suave);font-size:14.5px;max-width:72ch}
+
+  /* ---------- seções ---------- */
+  section{margin-top:32px}
+  section:first-of-type{margin-top:0}
+  h2{
+    font-family:var(--serif);font-size:19px;line-height:1.25;margin:0 0 14px;
+    display:flex;align-items:baseline;gap:10px;
+  }
+  h2 .num-secao{
+    font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.12em;
+    color:var(--papel);background:var(--verde-ledger);border-radius:999px;
+    padding:2px 9px;white-space:nowrap;transform:translateY(-2px);
+  }
+
+  /* ---------- cartões de resumo ---------- */
+  .cartoes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .cartao{
+    border:1px solid var(--linha);border-top:3px solid var(--linha-forte);
+    background:#fff;padding:14px 16px 12px;display:flex;flex-direction:column;gap:2px;
+  }
+  .cartao--ok{border-top-color:var(--ok)}
+  .cartao--atencao{border-top-color:#c98a12}
+  .cartao--critico{border-top-color:var(--alta)}
+  .cartao__rotulo{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave)}
+  .cartao__valor{font-size:27px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+  .cartao__nota{font-size:12.5px;color:var(--tinta-suave)}
+
+  .como-ler{
+    margin:18px 0 0;background:var(--verde-ledger-claro);
+    border-left:4px solid var(--verde-ledger);padding:12px 16px;font-size:13.5px;
+  }
+  .como-ler strong{color:var(--verde-ledger)}
+
+  /* ---------- filtro opcional ---------- */
+  .filtro{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+  .filtro__rotulo{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave);margin-right:2px}
+  .chip{
+    font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    background:#fff;color:var(--tinta);border:1px solid var(--linha-forte);
+    border-radius:999px;padding:5px 14px;
+  }
+  .chip:hover{border-color:var(--verde-ledger)}
+  .chip[aria-pressed="true"]{background:var(--verde-ledger);border-color:var(--verde-ledger);color:#fff}
+  .chip:focus-visible,.filtro__busca:focus-visible{outline:3px solid #7fb3a8;outline-offset:2px}
+  .filtro__busca{
+    font:inherit;font-size:13.5px;padding:6px 12px;border:1px solid var(--linha-forte);
+    border-radius:999px;background:#fff;color:var(--tinta);min-width:210px;margin-left:auto;
+  }
+  .filtro__contagem{font-size:13px;color:var(--tinta-suave);width:100%;margin:2px 0 0}
+
+  /* ---------- tabela de divergências ---------- */
+  .tabela-wrap{overflow-x:auto;border:1px solid var(--linha-forte);background:#fff}
+  table{border-collapse:collapse;width:100%;min-width:860px;font-size:13.5px;table-layout:fixed}
+  thead th{
+    background:var(--verde-ledger);color:#fff;text-align:left;
+    font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+    padding:10px 12px;line-height:1.35;
+  }
+  thead th.num,tbody td.num{text-align:right}
+  tbody td{padding:11px 12px;border-top:1px solid var(--linha);vertical-align:top}
+  tbody tr.linha-div:nth-child(even of .linha-div){background:var(--zebra)}
+  tbody tr.linha-div:hover{background:#f3efe0}
+  tr.linha-div td:first-child{border-left:4px solid transparent}
+  tr.sev-alta td:first-child{border-left-color:var(--alta)}
+  tr.sev-media td:first-child{border-left-color:#c98a12}
+  tr.sev-baixa td:first-child{border-left-color:var(--baixa)}
+  tr.linha-grupo td{
+    background:#eef0e4;color:var(--verde-ledger);
+    font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    padding:8px 12px;border-top:1px solid var(--linha-forte);
+  }
+  tr.linha-vazia td,tr.linha-sem-resultado td{
+    text-align:center;color:var(--tinta-suave);padding:26px 16px;font-size:14px;
+  }
+  .selo{
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px 2px 8px;
+  }
+  .selo::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .selo--alta{background:var(--alta-fundo);color:var(--alta)}
+  .selo--media{background:var(--media-fundo);color:var(--media)}
+  .selo--baixa{background:var(--baixa-fundo);color:var(--baixa)}
+  .cel-divergencia strong{display:block;font-size:13.5px;line-height:1.35}
+  .cel-divergencia span{display:block;color:var(--tinta-suave);font-size:12.5px;line-height:1.45;margin-top:2px;max-width:38ch}
+  .cel-nota span,.cel-envolvido span{display:block;line-height:1.4}
+  .cel-nota span:last-child,.cel-envolvido span:last-child{color:var(--tinta-suave);font-size:12px}
+  .mono{font-family:var(--mono);font-size:12.5px;letter-spacing:-.01em}
+  td.num{white-space:nowrap;font-size:13.5px}
+  td.num--ausente{color:var(--tinta-suave)}
+  td.dif{font-weight:700}
+  td.dif--pos{color:var(--alta)}
+  td.dif--neg{color:var(--baixa)}
+  td.dif--zero{color:var(--tinta-suave);font-weight:400}
+  .legenda{font-size:12.5px;color:var(--tinta-suave);margin:10px 0 0}
+
+  /* ---------- totais (etapa extra) ---------- */
+  .totais{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .total-item{
+    border:1px solid var(--linha);background:#fff;padding:16px 18px 14px;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .total-item--diferenca{background:var(--media-fundo);border-color:#d9b45c}
+  .total-item--zerado{background:var(--ok-fundo);border-color:#9dc8ae}
+  .total-item__rotulo{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave)}
+  .total-item--diferenca .total-item__rotulo{color:var(--media)}
+  .total-item--zerado .total-item__rotulo{color:var(--ok)}
+  .total-item__valor{font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+  .total-item__nota{font-size:12.5px;color:var(--tinta-suave)}
+  .totais__explicacao{
+    margin:16px 0 0;border-left:4px solid #c98a12;background:#fff;
+    border-top:1px solid var(--linha);border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);
+    padding:14px 18px;font-size:14px;max-width:none;
+  }
+  .totais__explicacao strong{color:var(--media)}
+
+  /* ---------- rodapé ---------- */
+  .rodape{
+    margin-top:36px;border-top:1px solid var(--linha-forte);padding-top:14px;
+    font-size:12.5px;color:var(--tinta-suave);display:flex;flex-wrap:wrap;gap:6px 24px;
+  }
+  .rodape p{margin:0}
+
+  /* ---------- celular ---------- */
+  @media (max-width:860px){
+    body{padding:0;background:var(--papel)}
+    .folha{border:0;box-shadow:none;padding:26px 18px 32px}
+    h1{font-size:24px}
+    .cartoes{grid-template-columns:repeat(2,1fr)}
+    .cartao__valor{font-size:22px}
+    .filtro__busca{margin-left:0;width:100%}
+  }
+  @media (max-width:560px){
+    .totais{grid-template-columns:1fr}
+    .total-item__valor{font-size:21px}
+  }
+
+  /* ---------- impressão ---------- */
+  @media print{
+    @page{size:A4 landscape;margin:10mm}
+    body{background:#fff;padding:0;font-size:12px}
+    .folha{max-width:none;border:0;box-shadow:none;padding:0;background:#fff;zoom:.92}
+    .filtro{display:none}
+    h1{font-size:24px}
+    .cabecalho{margin-bottom:18px;padding-bottom:12px}
+    section{margin-top:16px}
+    h2{margin-bottom:10px}
+    .rodape{margin-top:16px;padding-top:10px}
+    .legenda{margin-top:6px}
+    .totais__explicacao{margin-top:10px}
+    .cartoes{grid-template-columns:repeat(4,1fr)}
+    .cartao__valor{font-size:21px}
+    .totais{grid-template-columns:repeat(3,1fr)}
+    .como-ler{margin-top:12px;padding:9px 14px}
+    tbody td{padding:7px 10px}
+    .cel-divergencia span{font-size:11.5px;max-width:none}
+    .cartao{padding:10px 14px 9px}
+    .como-ler{font-size:12px}
+    .total-item{padding:12px 16px 10px}
+    .totais__explicacao{padding:11px 16px;font-size:12.5px}
+    .tabela-wrap{overflow:visible;border-color:#999}
+    table{min-width:0;font-size:11.5px}
+    thead{display:table-header-group}
+    tr{break-inside:avoid}
+    section{break-inside:auto}
+    .cartao,.total-item,.como-ler,.totais__explicacao{break-inside:avoid}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<main class="folha">
+
+  <header class="cabecalho">
+    <p class="cabecalho__olho">Conferência fiscal · NFS-e × escrituração contábil</p>
+    <h1>{{TITULO}}</h1>
+    <p class="cabecalho__sub">{{SUBTITULO}}</p>
+  </header>
+
+  <section aria-labelledby="sec-resumo">
+    <h2 id="sec-resumo"><span class="num-secao">1</span> Resumo da conferência</h2>
+    <div class="cartoes">
+      {{CARTOES_RESUMO}}
+    </div>
+    <p class="como-ler">
+      <strong>Como ler este relatório:</strong> cada linha da tabela é um apontamento
+      para conferir. A coluna <strong>diferença</strong> é o valor da nota (XML) menos o
+      valor escriturado (CSV). Comece pela severidade <strong>alta</strong>, que afeta o
+      total do mês; severidade média costuma afetar competência, cadastro ou apuração do
+      ISS; severidade baixa é ajuste fino, sem impacto relevante no total.
+    </p>
+  </section>
+
+  <section aria-labelledby="sec-divergencias">
+    <h2 id="sec-divergencias"><span class="num-secao">2</span> Divergências a conferir</h2>
+
+    <div class="filtro" role="group" aria-label="Filtrar divergências por severidade">
+      <span class="filtro__rotulo">Severidade</span>
+      <button type="button" class="chip" data-filtro="todas" aria-pressed="true">Todas</button>
+      <button type="button" class="chip" data-filtro="alta" aria-pressed="false">Alta</button>
+      <button type="button" class="chip" data-filtro="media" aria-pressed="false">Média</button>
+      <button type="button" class="chip" data-filtro="baixa" aria-pressed="false">Baixa</button>
+      <input class="filtro__busca" type="search" id="busca" placeholder="Buscar por nota, empresa ou tipo…"
+             aria-label="Buscar nas divergências">
+      <p class="filtro__contagem" id="contagem" aria-live="polite"></p>
+    </div>
+
+    <div class="tabela-wrap">
+      <table>
+        <colgroup>
+          <col style="width:10%"><col style="width:29%"><col style="width:10%">
+          <col style="width:18%"><col style="width:11%"><col style="width:12%"><col style="width:10%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Severidade</th>
+            <th scope="col">Divergência</th>
+            <th scope="col">Nota fiscal</th>
+            <th scope="col">Prestador / tomador</th>
+            <th scope="col" class="num">Na nota (XML)</th>
+            <th scope="col" class="num">Escriturado (CSV)</th>
+            <th scope="col" class="num">Diferença</th>
+          </tr>
+        </thead>
+        <tbody id="corpo-divergencias">
+          {{LINHAS_DIVERGENCIAS}}
+          <tr class="linha-sem-resultado" id="sem-resultado" hidden>
+            <td colspan="7">Nenhum apontamento corresponde ao filtro escolhido.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legenda">
+      Ordenação: severidade mais alta primeiro e, dentro dela, maior diferença absoluta
+      primeiro. “—” indica que não existe o lado correspondente: nota sem lançamento ou
+      lançamento sem nota. No celular, arraste a tabela para o lado para ver os valores.
+    </p>
+  </section>
+
+  <section aria-labelledby="sec-totais">
+    <h2 id="sec-totais"><span class="num-secao">3</span> Totais da conferência</h2>
+    {{TOTAIS}}
+  </section>
+
+  <footer class="rodape">
+    {{RODAPE}}
+  </footer>
+
+</main>
+
+<script>
+// Filtro opcional de leitura. Sem JavaScript, o relatório inteiro fica visível.
+(function () {
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-filtro]"));
+  var busca = document.getElementById("busca");
+  var contagem = document.getElementById("contagem");
+  var semResultado = document.getElementById("sem-resultado");
+  var linhas = Array.prototype.slice.call(document.querySelectorAll("tr.linha-div"));
+  var grupos = Array.prototype.slice.call(document.querySelectorAll("tr.linha-grupo"));
+  var filtroAtual = "todas";
+  if (!linhas.length) { return; }
+
+  function normalizar(texto) {
+    return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function aplicar() {
+    var termo = normalizar(busca.value.trim());
+    var visiveis = 0;
+    linhas.forEach(function (linha) {
+      var okSeveridade = filtroAtual === "todas" || linha.dataset.severidade === filtroAtual;
+      var okBusca = !termo || normalizar(linha.textContent).indexOf(termo) !== -1;
+      var mostrar = okSeveridade && okBusca;
+      linha.hidden = !mostrar;
+      if (mostrar) { visiveis += 1; }
+    });
+    // Esconde o cabeçalho de um grupo quando nenhuma linha dele está visível.
+    grupos.forEach(function (grupo) {
+      var temVisivel = false;
+      var irmao = grupo.nextElementSibling;
+      while (irmao && !irmao.classList.contains("linha-grupo")) {
+        if (irmao.classList.contains("linha-div") && !irmao.hidden) { temVisivel = true; break; }
+        irmao = irmao.nextElementSibling;
+      }
+      grupo.hidden = !temVisivel;
+    });
+    semResultado.hidden = visiveis !== 0;
+    contagem.textContent = "Mostrando " + visiveis + " de " + linhas.length +
+      (linhas.length === 1 ? " apontamento." : " apontamentos.");
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      filtroAtual = chip.dataset.filtro;
+      chips.forEach(function (outro) {
+        outro.setAttribute("aria-pressed", outro === chip ? "true" : "false");
+      });
+      aplicar();
+    });
+  });
+  busca.addEventListener("input", aplicar);
+  aplicar();
+})();
+</script>
+</body>
+</html>

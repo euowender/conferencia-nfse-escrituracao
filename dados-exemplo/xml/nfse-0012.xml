@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NFe xmlns="http://www.prefeitura.sp.gov.br/nfe">
+  <ChaveNFe><NumeroNFe>12</NumeroNFe></ChaveNFe>
+  <DataEmissaoNFe>2026-11-24</DataEmissaoNFe>
+  <ValorServicos>999.99</ValorServicos>
+  <CPFCNPJPrestador>11222333000181</CPFCNPJPrestador>
+  <RazaoSocialPrestador>Tecnova Serviços Digitais Ltda</RazaoSocialPrestador>
+  <CPFCNPJTomador>52998224725</CPFCNPJTomador>
+  <RazaoSocialTomador>Maria Clara Souza</RazaoSocialTomador>
+</NFe>

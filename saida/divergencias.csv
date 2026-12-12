@@ -1,0 +1,11 @@
+﻿numero_nota;tipo;detalhe;valor_nota;valor_lancamento
+1205;Nota emitida não lançada;A nota 1205, de 05/11/2026 para Épsilon Educação Corporativa Ltda, não aparece na escrituração. Receita omitida.;1.960,00;
+1209;Valor divergente;Nota de R$ 4.850,00 lançada como R$ 4.580,00 (diferença de R$ -270,00). O XML é o documento oficial.;4.850,00;4.580,00
+1211;Nota lançada mais de uma vez;A nota 1211 foi lançada 2 vezes (linhas 11, 12). Este lançamento (linha 12) é duplicidade.;2.200,00;2.200,00
+1214;Nota emitida não lançada;A nota 1214, de 14/11/2026 para Zeta Imobiliária e Administração Ltda, não aparece na escrituração. Receita omitida.;1.780,00;
+1216;Cliente divergente;Dados do cliente diferentes entre nota e lançamento: documento da nota 90••••••••••27 × documento lançado 90••••••••••61.;5.670,00;5.670,00
+1218;Valor divergente;Nota de R$ 12.300,00 lançada como R$ 1.230,00 (diferença de R$ -11.070,00). O XML é o documento oficial.;12.300,00;1.230,00
+1222;Nota cancelada lançada;A nota 1222 consta como CANCELADA no XML (NFSe_1222.xml), mas foi lançada na linha 22 da escrituração. Nota cancelada não é receita.;2.890,00;2.890,00
+1225;Valor divergente;Nota de R$ 7.940,00 lançada como R$ 7.490,00 (diferença de R$ -450,00). O XML é o documento oficial.;7.940,00;7.490,00
+1227;Nota emitida não lançada;A nota 1227, de 27/11/2026 para Clínica Gama Saúde Ocupacional Ltda, não aparece na escrituração. Receita omitida.;6.330,00;
+1231;Lançamento sem nota correspondente;Linha 30: nota 000001231 lançada para Beta Engenharia e Projetos Ltda em 30/11/2026, mas não há XML com esse número.;;2.750,00
