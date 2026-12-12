@@ -123,14 +123,14 @@
 <title>Relatório de conferência de notas fiscais</title>
 <style>
   :root{
-    --papel:#fffdf7;
-    --fundo:#ece7da;
-    --tinta:#22271f;
-    --tinta-suave:#565e54;
-    --linha:#ddd6c4;
-    --linha-forte:#b9b096;
-    --verde-ledger:#175048;
-    --verde-ledger-claro:#e7efe9;
+    --papel:#ffffff;
+    --fundo:#e8edf2;
+    --tinta:#1a2433;
+    --tinta-suave:#4a5a6a;
+    --linha:#d7dee6;
+    --linha-forte:#a9b8c6;
+    --verde-ledger:#1b4f72;
+    --verde-ledger-claro:#eaf1f7;
     --ok:#1e6b4a;
     --ok-fundo:#e6f2ea;
     --alta:#8f2413;
@@ -139,7 +139,7 @@
     --media-fundo:#fbf0d3;
     --baixa:#2f4e6b;
     --baixa-fundo:#e9eff5;
-    --zebra:#faf7ee;
+    --zebra:#f4f7fa;
     --serif:Georgia,"Times New Roman",Times,serif;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
@@ -160,10 +160,10 @@
   }
 
   /* ---------- cabeçalho do documento ---------- */
-  .cabecalho{border-bottom:4px double var(--verde-ledger);padding-bottom:18px;margin-bottom:26px}
-  .cabecalho__olho{
+  .cabecalho{border-bottom:3px solid var(--verde-ledger);box-shadow:0 3px 0 #e67e22;padding-bottom:18px;margin-bottom:26px}
+  .cabecalho__olho{color:#b45309;
     margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--verde-ledger);
+    text-transform:uppercase;
   }
   h1{font-family:var(--serif);font-size:31px;line-height:1.15;font-weight:700;margin:0 0 8px}
   .cabecalho__sub{margin:0;color:var(--tinta-suave);font-size:14.5px;max-width:72ch}
@@ -210,7 +210,7 @@
   }
   .chip:hover{border-color:var(--verde-ledger)}
   .chip[aria-pressed="true"]{background:var(--verde-ledger);border-color:var(--verde-ledger);color:#fff}
-  .chip:focus-visible,.filtro__busca:focus-visible{outline:3px solid #7fb3a8;outline-offset:2px}
+  .chip:focus-visible,.filtro__busca:focus-visible{outline:3px solid #b45309;outline-offset:2px}
   .filtro__busca{
     font:inherit;font-size:13.5px;padding:6px 12px;border:1px solid var(--linha-forte);
     border-radius:999px;background:#fff;color:var(--tinta);min-width:210px;margin-left:auto;
@@ -219,7 +219,7 @@
 
   /* ---------- tabela de divergências ---------- */
   .tabela-wrap{overflow-x:auto;border:1px solid var(--linha-forte);background:#fff}
-  table{border-collapse:collapse;width:100%;min-width:860px;font-size:13.5px;table-layout:fixed}
+  table{border-collapse:collapse;width:100%;min-width:800px;font-size:13.5px;table-layout:fixed}
   thead th{
     background:var(--verde-ledger);color:#fff;text-align:left;
     font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
@@ -228,13 +228,13 @@
   thead th.num,tbody td.num{text-align:right}
   tbody td{padding:11px 12px;border-top:1px solid var(--linha);vertical-align:top}
   tbody tr.linha-div:nth-child(even of .linha-div){background:var(--zebra)}
-  tbody tr.linha-div:hover{background:#f3efe0}
+  tbody tr.linha-div:hover{background:#eaf1f7}
   tr.linha-div td:first-child{border-left:4px solid transparent}
   tr.sev-alta td:first-child{border-left-color:var(--alta)}
   tr.sev-media td:first-child{border-left-color:#c98a12}
   tr.sev-baixa td:first-child{border-left-color:var(--baixa)}
   tr.linha-grupo td{
-    background:#eef0e4;color:var(--verde-ledger);
+    background:#eaf1f7;color:var(--verde-ledger);
     font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
     padding:8px 12px;border-top:1px solid var(--linha-forte);
   }
@@ -376,8 +376,8 @@
     <div class="tabela-wrap">
       <table>
         <colgroup>
-          <col style="width:10%"><col style="width:29%"><col style="width:10%">
-          <col style="width:18%"><col style="width:11%"><col style="width:12%"><col style="width:10%">
+          <col style="width:10%"><col style="width:28%"><col style="width:10%">
+          <col style="width:18%"><col style="width:11%"><col style="width:12%"><col style="width:11%">
         </colgroup>
         <thead>
           <tr>
