@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rodar os testes automatizados
+        run: python3 -m unittest discover -s tests -v
+      - name: Rodar a ferramenta nos dados de exemplo
+        run: python3 conferir.py dados-exemplo saida-exemplo
+      - name: Conferência independente nos dados de exemplo
+        run: python3 conferencia-independente.py dados-exemplo saida-exemplo/resumo.txt
